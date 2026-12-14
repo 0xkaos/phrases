@@ -10,7 +10,7 @@ async function openPractice(page) {
 test('bottom selector changes only Hebrew, preserving the current set and draft', async ({ page }, testInfo) => {
   const selector = await openPractice(page)
   await expect(selector).toHaveValue(DEFAULT_HEBREW_FONT)
-  await expect(selector.locator('option')).toHaveText(HEBREW_FONTS.map((font) => `${font.style} — ${font.name}`))
+  await expect(selector.locator('option')).toHaveText(HEBREW_FONTS.map((font) => font.name))
   expect(await page.locator('.font-settings').evaluate((element) => Boolean(document.querySelector('.account-panel').compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true)
   const cards = page.locator('.sentence-card')
   const ids = await cards.evaluateAll((elements) => elements.map((element) => element.dataset.sentenceId))
@@ -26,7 +26,12 @@ test('bottom selector changes only Hebrew, preserving the current set and draft'
     for (const target of ['.hebrew-line', '.hero-hebrew']) {
       await expect(page.locator(target).first()).toHaveCSS('font-family', font.family)
     }
-    await expect(first.locator('.hebrew-line')).toHaveCSS('font-weight', String(font.weight))
+    const loaded = await page.evaluate(async (family) => {
+      const faces = await document.fonts.load('24px ' + family, 'שָׁלוֹם')
+      return faces.some(face => face.family === family.replaceAll('"', '') && face.status === 'loaded')
+    }, font.family.split(',')[0])
+    expect(loaded).toBe(true)
+    await expect(first.locator('.hebrew-line')).toHaveCSS('font-weight', '400')
     await expect(first.locator('.translation p').first()).toHaveCSS('font-family', englishFont)
     await expect(first.locator('.audio-button')).toHaveCSS('font-family', controlFont)
     await expect(second.getByRole('textbox')).toHaveValue('Keep this draft.')
@@ -40,14 +45,14 @@ test('bottom selector changes only Hebrew, preserving the current set and draft'
 
 test('font preference survives new sets, reloads and tabs; invalid values fall back', async ({ page, context }) => {
   const selector = await openPractice(page)
-  await selector.selectOption('script')
+  await selector.selectOption('GveretLevin')
   await page.getByRole('button', { name: 'Practice five more' }).click()
-  await expect(selector).toHaveValue('script')
+  await expect(selector).toHaveValue('GveretLevin')
   await page.reload()
-  await expect(selector).toHaveValue('script')
+  await expect(selector).toHaveValue('GveretLevin')
   const another = await context.newPage()
   const anotherSelector = await openPractice(another)
-  await expect(anotherSelector).toHaveValue('script')
+  await expect(anotherSelector).toHaveValue('GveretLevin')
   await another.close()
   await page.evaluate((key) => localStorage.setItem(key, 'no-longer-supported'), HEBREW_FONT_KEY)
   await page.reload()
@@ -58,11 +63,11 @@ test('font switching still works when local storage is blocked', async ({ page }
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('Storage blocked') } }))
   const selector = await openPractice(page)
   await expect(selector).toHaveValue(DEFAULT_HEBREW_FONT)
-  await selector.selectOption('serif')
-  await expect(selector).toHaveValue('serif')
-  await expect(page.locator('.hebrew-line').first()).toHaveCSS('font-family', HEBREW_FONTS.find((font) => font.id === 'serif').family)
+  await selector.selectOption('NotoSerif')
+  await expect(selector).toHaveValue('NotoSerif')
+  await expect(page.locator('.hebrew-line').first()).toHaveCSS('font-family', HEBREW_FONTS.find((font) => font.id === 'NotoSerif').family)
   await page.getByRole('button', { name: 'Practice five more' }).click()
-  await expect(selector).toHaveValue('serif')
+  await expect(selector).toHaveValue('NotoSerif')
 })
 
 test('blocked Google Fonts does not prevent reading or practicing', async ({ page }) => {

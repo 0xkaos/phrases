@@ -90,7 +90,7 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell" style={{ '--hebrew-font': font.family, '--hebrew-weight': font.weight }}>
+    <main className="app-shell" style={{ '--hebrew-font': font.family }}>
       <header className="hero">
         <div className="eyebrow" dir="ltr">
           <span className="eyebrow-dot" />
