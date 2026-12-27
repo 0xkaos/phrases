@@ -116,10 +116,10 @@ export default function SentenceCard({ sentence, number, playing, onPlay, user, 
       </div>
 
       {result && <div className={`answer-result${result.exact ? ' is-perfect' : ''}`} dir="ltr" role="status">
-        <div className="result-topline"><strong>{result.score}%{result.exact && <span>Perfect</span>}</strong><span>+{result.score} points</span></div>
+        <div className="result-topline"><strong>{result.score}%<span>{result.exact ? 'Perfect' : 'Wording match'}</span></strong><span>+{result.score} points</span></div>
         {!result.exact && <><span className="translation-label">YOUR ANSWER</span><p className="answer-diff"><AnswerDiff parts={result.actualParts} /></p></>}
-        <span className="translation-label">{result.exact ? 'TRANSLATION' : 'CLOSEST MATCH'}</span>
-        <p className="answer-diff"><AnswerDiff parts={result.expectedParts} /></p>
+        <span className="translation-label">{result.exact ? 'MODEL TRANSLATION' : 'CLOSEST ACCEPTED WORDING'}</span>
+        <p className="answer-diff">{result.exact ? sentence.english : <AnswerDiff parts={result.expectedParts} />}</p>
         {saveState !== 'guest' && <p className="save-status">
           {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? 'Saved' : 'Not saved.'}
           {saveState === 'failed' && pendingSave?.uid === user?.uid && <> <button type="button" className="text-button" onClick={() => void persist(pendingSave)}>Retry save</button></>}

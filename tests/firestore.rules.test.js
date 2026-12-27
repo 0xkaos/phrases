@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing'
 import { collection, deleteDoc, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
+import { GRADING_VERSION } from '../src/scoring.js'
 
 let environment
 before(async () => {
@@ -14,15 +15,16 @@ before(async () => {
 beforeEach(async () => { await environment.clearFirestore() })
 after(async () => { await environment?.cleanup() })
 
-const valid = () => ({ sentenceId: '556413', answer: 'I wonder if it will rain tomorrow.', score: 100, exact: true, referenceIndex: 0, assisted: false, translationVersion: 'canonical-v1', gradingVersion: 'ordered-v4', createdAt: serverTimestamp() })
+const valid = () => ({ sentenceId: '596267', answer: "Don't forget to send the letter.", score: 100, exact: true, referenceIndex: 1, assisted: false, translationVersion: 'canonical-v2', gradingVersion: GRADING_VERSION, createdAt: serverTimestamp() })
 const target = (db, uid = 'alice', id = randomUUID()) => doc(db, 'phrasePractice', uid, 'attempts', id)
 
 test('owner can save, read, list, and delete their results', async () => {
   const db = environment.authenticatedContext('alice').firestore()
   const reference = target(db)
   await assertSucceeds(setDoc(reference, valid()))
-  await assertSucceeds(setDoc(target(db), { ...valid(), gradingVersion: 'ordered-v3' }))
-  await assertSucceeds(setDoc(target(db), { ...valid(), gradingVersion: 'ordered-v2' }))
+  for (const gradingVersion of ['ordered-v2', 'ordered-v3', 'ordered-v4']) {
+    await assertSucceeds(setDoc(target(db), { ...valid(), translationVersion: 'canonical-v1', gradingVersion }))
+  }
   await assertSucceeds(getDoc(reference))
   await assertSucceeds(getDocs(query(collection(db, 'phrasePractice', 'alice', 'attempts'), orderBy('createdAt', 'desc'), limit(20))))
   await assertSucceeds(deleteDoc(reference))

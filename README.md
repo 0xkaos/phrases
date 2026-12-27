@@ -17,14 +17,14 @@ Open the URL Vite prints. The app is served from the site root to support its cu
 
 ## Dataset updates
 
-All 1,085 source pairs have been reviewed. 52 sentences have exactly one alternative; 1,033 have one accepted answer. 46 canonical English translations have corrections recorded separately from the original data.
+All 1,085 source pairs have been reviewed. Sixty sentences have one or two alternative translations. The review also records 46 corrections to the primary English translation.
 
 - `hebrew_sentences_with_audio.csv`: original source, including licensed remote audio links; unchanged.
 - `data/translation-review.json`: curated overrides, alternatives, reasons, review version, and original CSV fingerprint.
 - `data/translation-review.csv`: generated, readable audit of **every** sentence, including decisions to keep the existing single answer.
 - `src/data/sentences.json`: generated browser data. Do not edit it directly.
 
-Alternatives are whole, independently accepted sentences, not interchangeable word banks. Routine synonyms, contractions, and spelling variants are deliberately not generated. The sentence אני תוהה אם יירד גשם מחר retains only “I wonder if it will rain tomorrow.”
+Each alternative is a complete English translation of that Hebrew sentence. For example, the reminder to mail a letter also accepts “send the letter” and “post the letter.” Add alternatives in the review JSON when learners encounter another natural wording. Basic spelling and contraction variants are handled by the grader.
 
 The browser-ready index and audit report are generated with:
 
@@ -40,7 +40,7 @@ If the source CSV changes, review the changed data before updating `sourceSha256
 
 `src/scoring.js` compares an answer against each accepted translation separately using weighted, ordered token edit distance, and chooses the best complete match. Word insertion, deletion, or substitution costs 1; capitalization, punctuation, and common English contractions are ignored. Order matters. When exact token overlap provides a better result, a separate unordered fallback gives credit for reordered unchanged words, capped at 67% so reordering alone cannot produce a high score. Surrounding/repeated whitespace and common invisible clipboard formatting (zero-width spacing/joiners, bidirectional controls, soft hyphens and BOM) are normalized in both answers and references. Apostrophe and quote styles, capitalization, and visible punctuation are ignored; accents remain significant. Non-exact results are capped at 99%, even if rounding would otherwise give 100%. Saved answers use the same normalization; invisible-only input cannot be submitted. Existing saved scores are not recalculated.
 
-These are **canonical text-match scores**, not semantic judgments. An unlisted but valid paraphrase can score lower, and a meaning-changing word may still leave a high partial text match. No alternative's words are pooled with another's.
+The grader also accepts open, closed, and hyphenated spellings of reviewed compounds such as “toothbrush,” and treats “telephone” and “phone” as equivalent. A full-credit answer displays the primary model translation. Partial credit is labeled **Wording match** and highlights differences against the closest accepted translation. A valid paraphrase outside the reviewed wordings can still receive partial credit.
 
 Each card offers a mutually exclusive choice for the current set of five: Translate opens the answer field and disables Reveal; Reveal disables Translate, even if the translation is hidden again. A new set resets the choice when that phrase is revisited. Answers can only be checked once per card/set, and checking shows the reference translation automatically.
 

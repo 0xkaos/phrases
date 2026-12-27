@@ -1,8 +1,8 @@
 {
-  "version": "canonical-v1",
+  "version": "canonical-v2",
   "reviewedSentenceCount": 1085,
   "sourceSha256": "9ab46cc446f60a498fcefba6d6fd07e1360e07e91d4d3dea55cedf3a11473b05",
-  "policy": "All 1085 Hebrew/English pairs reviewed. Keep one answer unless a common idiom, distinct construction, or established regional expression merits one alternative. Do not generate routine synonym, contraction, punctuation, or tense variants. Corrections replace faulty source translations, which remain in the original CSV and review report.",
+  "policy": "All 1085 Hebrew/English pairs reviewed. Keep a primary model and accept up to two reviewed alternatives when the Hebrew supports another natural wording. Corrections and editorial notes are retained in the review report.",
   "entries": {
     "500789": {"english": "Your handwriting is very neat.", "note": "מסודר describes neatness, not general quality."},
     "533364": {"alternatives": ["Thank you very much for your help."], "note": "Common complete expression of thanks alongside the source's less usual wording."},
@@ -25,6 +25,8 @@
     "579418": {"alternatives": ["I'll ask it another way."], "note": "Direct rendering alongside the idiomatic rephrase it."},
     "584000": {"english": "Bring me the glasses.", "note": "The Hebrew does not specify that the glasses belong to the speaker."},
     "584874": {"alternatives": ["It's too strong."], "note": "חזק can refer to strength or sound volume; no context disambiguates this short sentence."},
+    "590937": {"alternatives": ["We don't have school today.", "There's no school for us today."], "note": "אין לנו allows both negative constructions and retains the reference to us."},
+    "596267": {"alternatives": ["Don't forget to send the letter.", "Don't forget to post the letter."], "note": "שלח means send. Mail and post are natural for a letter."},
     "603961": {"alternatives": ["Which came first, the chicken or the egg?"], "note": "Established English form of this familiar question."},
     "607215": {"alternatives": ["Can you tell the difference between Tom and his twin brother?"], "note": "Full distinguish-between construction alongside tell X from Y."},
     "622063": {"alternatives": ["I've never felt better."], "note": "Common expression alongside the source's emphatic inversion."},
@@ -39,6 +41,7 @@
     "744682": {"english": "He did it.", "note": "The Hebrew says did it; made it can imply arrival or success."},
     "746792": {"alternatives": ["Don't forget to meet him tomorrow."], "note": "Negative reminder in the Hebrew alongside the source's positive reminder."},
     "801511": {"alternatives": ["Who's next?"], "note": "Conventional queue/turn expression alongside whose turn is it next."},
+    "1017989": {"alternatives": ["Can you tell me what time it is?"], "note": "Both questions ask for the current time."},
     "1053238": {"alternatives": ["What do they want?"], "note": "Direct question alongside the idiom what are they after."},
     "1236596": {"alternatives": ["I think I have a fever."], "note": "Fever wording alongside the regional expression have a temperature."},
     "1254298": {"alternatives": ["An idea came to mind."], "note": "Two common English idioms for an idea arising."},
@@ -60,6 +63,7 @@
     "1465007": {"english": "You are not allowed to talk here.", "note": "אסור is a prohibition, not merely advice."},
     "1470874": {"english": "There are many monkeys inside the mountain.", "note": "Unusual but literal: the Hebrew says בתוך, inside, not on. Hebrew and audio are preserved."},
     "1476835": {"alternatives": ["My left hand went numb."], "note": "Explicit physical meaning alongside the fell-asleep idiom."},
+    "1485761": {"alternatives": ["My grandmother sent the letter this morning.", "My grandmother posted the letter this morning."], "note": "The same use of שלח for sending a letter as in 596267."},
     "1486688": {"alternatives": ["Everyone in the class memorized the poem."], "note": "Memorized expresses the complete learned-by-heart phrase."},
     "1509337": {"english": "Choose whichever path you like.", "note": "The Hebrew does not limit the choice to two roads."},
     "1558116": {"alternatives": ["I'm leaving now."], "note": "Direct departure wording alongside taking off."},
@@ -78,6 +82,7 @@
     "1849860": {"english": "This door won't open.", "note": "The Hebrew describes a present problem, not a past one."},
     "1856616": {"english": "The birds started singing this morning.", "note": "הבוקר means this morning, rather than a generic in the morning."},
     "1862904": {"english": "Hard-boil the eggs, please.", "note": "Use natural English and remove the unsupported possessive my."},
+    "1962659": {"alternatives": ["The phone continued to ring.", "The phone continued ringing."], "note": "המשיך לצלצל describes continued ringing. Keep the idiomatic kept ringing as the model."},
     "1988158": {"alternatives": ["He decided quickly."], "note": "Direct verb alongside made up his mind."},
     "1994169": {"alternatives": ["Who wrote the book?"], "note": "Natural active question alongside the source's passive authorship question."},
     "1994172": {"alternatives": ["Who is this book by?"], "note": "Direct authorship question corresponding to מאת מי."},
@@ -94,12 +99,15 @@
     "3197623": {"alternatives": ["The city where I was born is Tel Aviv."], "note": "Explicit birthplace construction, as in sentence 1451156."},
     "3199737": {"english": "Perhaps I will be a doctor, and if so, I will help cure sick people.", "note": "Correct the source's unnatural if yes conditional."},
     "3199750": {"english": "They are sitting one behind the other.", "note": "Describe the spatial arrangement, not a sequence of taking turns sitting."},
+    "3199757": {"alternatives": ["Can you tell me what time it is?"], "note": "Same time question as 1017989, addressed to a woman."},
     "3200244": {"english": "The new teacher is in the classroom.", "note": "Use the natural location reading of נמצאת בכיתה."},
     "3509042": {"english": "The new gym is big and beautiful.", "note": "אולם הספורט is a gym/sports hall, not a whole sports complex."},
     "3509932": {"alternatives": ["Watch the bags."], "note": "Direct instruction alongside keep an eye on."},
     "3515398": {"english": "He approached the teacher about the matter.", "note": "בעניין refers to the matter being raised, not to being interested."},
     "3517001": {"alternatives": ["They are observing the mitzvah of hospitality."], "note": "Established cultural term alongside the explanatory commandment-to-host-guests rendering."},
     "3544698": {"alternatives": ["I think I have a fever."], "note": "Same fever/temperature alternatives as sentence 1236596."},
-    "3544822": {"english": "I won. I'm in first place!", "note": "First place does not specify a first prize; consistent with sentence 1708988."}
+    "3544822": {"english": "I won. I'm in first place!", "note": "First place does not specify a first prize; consistent with sentence 1708988."},
+    "3839664": {"alternatives": ["Excuse me, do you know the time?"], "note": "Both forms ask whether the listener knows the current time."},
+    "3839665": {"alternatives": ["Excuse me, do you know the time?"], "note": "Same time question as 3839664, addressed to a woman."}
   }
 }

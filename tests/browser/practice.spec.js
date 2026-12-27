@@ -110,7 +110,7 @@ test('revisited phrases show latest previous score, including zero, without repl
   const revisited = page.locator(`[data-sentence-id="${sentence.id}"]`)
   await expect(revisited.locator('.previous-score')).toHaveText('Previous 100%')
   await answerCard(revisited, 'zzzzzz')
-  await expect(revisited.getByRole('status')).toContainText('0%')
+  await expect(revisited.getByRole('status')).toContainText('0%Wording match')
   await expect(revisited.locator('.previous-score')).toHaveText('Previous 100%')
   await expect(page.getByTestId('points')).toHaveText('100')
   await expect(page.getByTestId('accuracy')).toHaveText('50%')
@@ -118,6 +118,21 @@ test('revisited phrases show latest previous score, including zero, without repl
   await page.reload()
   await expect(revisited.locator('.previous-score')).toHaveText('Previous 0%')
   await expect(page.getByTestId('accuracy')).toHaveText('50%')
+})
+
+test('a valid paraphrase earns full points and displays the idiomatic model', async ({ page }) => {
+  const id = '1962659'
+  const draw = (sentences.findIndex((sentence) => sentence.id === id) + 0.5) / sentences.length
+  await page.addInitScript((value) => { Math.random = () => value }, draw)
+  await openPractice(page)
+  const card = page.locator(`[data-sentence-id="${id}"]`)
+  await answerCard(card, 'The telephone continued to ring')
+  await expect(card.getByRole('status')).toContainText('100%Perfect')
+  await expect(card.locator('.answer-diff')).toHaveText('The phone kept ringing.')
+  await expect(card.locator('mark')).toHaveCount(0)
+  await expect(page.getByTestId('points')).toHaveText('100')
+  const saved = await page.evaluate((key) => JSON.parse(sessionStorage.getItem(key)), GUEST_PROGRESS_KEY)
+  expect(saved[0]).toMatchObject({ sentenceId: id, answer: 'The telephone continued to ring', score: 100, referenceIndex: 1 })
 })
 
 test('case and punctuation are ignored without instructional text', async ({ page }) => {
@@ -225,7 +240,7 @@ test('all-time totals include older history and latest saved score appears on th
       await saveAttempt(auth.currentUser.uid, {
         id: crypto.randomUUID(), sentenceId: phrase.id, answer: phrase.english,
         score, exact: score === 100, referenceIndex: 0, assisted: false,
-        translationVersion: phrase.translationVersion, gradingVersion: 'ordered-v4',
+        translationVersion: 'canonical-v1', gradingVersion: 'ordered-v4',
       })
     }
   }, sentence)

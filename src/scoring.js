@@ -1,4 +1,4 @@
-export const GRADING_VERSION = 'ordered-v4'
+export const GRADING_VERSION = 'ordered-v5'
 export const MAX_ANSWER_LENGTH = 500
 const REORDERED_SCORE_CAP = 0.67
 
@@ -11,14 +11,23 @@ export function normalizeWhitespace(value) {
   return value.replace(INVISIBLE_FORMATTING, '').trim().replace(/\s+/gu, ' ')
 }
 
+// Only join reviewed compounds. Removing all spaces would equate "now here" with "nowhere".
+const OPEN_COMPOUNDS = ['hair brush', 'hair brushes', 'tooth brush', 'tooth brushes',
+  'rain coat', 'rain coats']
+const wordRun = String.raw`[\p{L}\p{M}\p{N}]+`
+const compounds = OPEN_COMPOUNDS.map((word) => word.replace(' ', '[- ‐‑]')).join('|')
+const tokenPattern = new RegExp(`(?:(?:${compounds})(?!${wordRun})|${wordRun})(?:['’]${wordRun})*|\\S`, 'giu')
+
 function tokenize(text) {
-  const pattern = /[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*|[^\s]/gu
   let end = 0
-  return [...text.matchAll(pattern)].map((match) => {
+  return [...text.matchAll(tokenPattern)].map((match) => {
+    const word = /[\p{L}\p{N}]/u.test(match[0])
+    const spelling = word ? match[0].toLowerCase().replace(/[- '’‐‑]/gu, '') : ''
     const token = {
       text: match[0],
       leading: text.slice(end, match.index),
-      word: /[\p{L}\p{N}]/u.test(match[0]),
+      word,
+      key: spelling === 'telephone' ? 'phone' : spelling,
     }
     end = match.index + match[0].length
     return token
@@ -26,8 +35,6 @@ function tokenize(text) {
 }
 
 const weight = (token) => token.word ? 1 : 0
-const letters = (token) => token.text.replace(/['’]/gu, '')
-const comparable = (token) => token.word ? letters(token).toLowerCase() : ''
 const CONTRACTIONS = new Map([
   ["i'm", [['i', 'am']]], ["you're", [['you', 'are']]], ["we're", [['we', 'are']]], ["they're", [['they', 'are']]],
   ["he's", [['he', 'is'], ['he', 'has']]], ["she's", [['she', 'is'], ['she', 'has']]], ["it's", [['it', 'is'], ['it', 'has']]],
@@ -48,13 +55,13 @@ function contractionExpansions(token) {
 function matchesExpansion(tokens, end, words) {
   return end >= words.length && words.every((word, index) => {
     const token = tokens[end - words.length + index]
-    return token.word && comparable(token) === word
+    return token.word && token.key === word
   })
 }
 
 function replacement(actual, expected) {
   if (!actual.word && !expected.word) return { cost: 0, kind: 'equal' }
-  if (actual.word && expected.word && comparable(actual) === comparable(expected)) return { cost: 0, kind: 'equal' }
+  if (actual.word && expected.word && actual.key === expected.key) return { cost: 0, kind: 'equal' }
   return { cost: Math.max(weight(actual), weight(expected)), kind: !actual.word && !expected.word ? 'punctuation' : 'wording' }
 }
 
@@ -124,13 +131,13 @@ function compareReordered(answer, reference) {
   const expected = tokenize(reference)
   const available = new Map()
   for (const token of expected.filter((token) => token.word)) {
-    const key = comparable(token)
+    const key = token.key
     available.set(key, (available.get(key) || 0) + 1)
   }
   let matchedWeight = 0
   const actualParts = actual.map((token) => {
     if (!token.word) return { ...token, kind: 'equal' }
-    const key = comparable(token)
+    const key = token.key
     const count = available.get(key) || 0
     if (!count) return { ...token, kind: 'extra' }
     available.set(key, count - 1)
@@ -140,12 +147,12 @@ function compareReordered(answer, reference) {
 
   const actualAvailable = new Map()
   for (const token of actual.filter((token) => token.word)) {
-    const key = comparable(token)
+    const key = token.key
     actualAvailable.set(key, (actualAvailable.get(key) || 0) + 1)
   }
   const expectedParts = expected.map((token) => {
     if (!token.word) return { ...token, kind: 'equal' }
-    const key = comparable(token)
+    const key = token.key
     const count = actualAvailable.get(key) || 0
     if (!count) return { ...token, kind: 'missing' }
     actualAvailable.set(key, count - 1)

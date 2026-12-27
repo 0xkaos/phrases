@@ -140,6 +140,49 @@ test('an exact later alternative wins', () => {
 const sentences = JSON.parse(readFileSync(new URL('../../src/data/sentences.json', import.meta.url)))
 const review = JSON.parse(readFileSync(new URL('../../data/translation-review.json', import.meta.url)))
 
+function gradePhrase(id, answer) {
+  return scoreTranslation(answer, sentences.find((sentence) => sentence.id === id).translations)
+}
+
+test('reported English equivalents earn full credit without highlighting the learner’s wording', () => {
+  for (const [id, answer] of [
+    ['1962659', 'The telephone continued to ring'],
+    ['1962659', 'The telephone kept ringing.'],
+    ['596267', 'Don’t forget to send the letter'],
+    ['1017989', 'Can you tell me what time it is'],
+    ['3199757', 'Can you tell me what time it is?'],
+    ['1451893', 'She bought a hair brush and a tooth brush'],
+    ['1451893', 'She bought a hairbrush and a tooth‑brush.'],
+    ['590937', 'We don’t have school today'],
+    ['590937', 'We do not have school today.'],
+  ]) {
+    const result = gradePhrase(id, answer)
+    assert.equal(result.score, 100, answer)
+    assert.equal(result.exact, true)
+    assert.ok([...result.actualParts, ...result.expectedParts].every((part) => !part.word || part.kind === 'equal'))
+    assert.equal(result.actualParts.map((part) => part.leading + part.text).join(''), answer)
+  }
+})
+
+test('equivalent wording still highlights a changed verb, object, tense, or missing negation', () => {
+  for (const [id, answer, difference] of [
+    ['1451893', 'She sold a hair brush and a tooth brush.', 'sold'],
+    ['596267', "Don't forget to send the parcel.", 'parcel'],
+    ['1017989', 'Can you tell me what time it was?', 'was'],
+    ['1962659', 'The telephone stopped ringing.', 'stopped'],
+    ['590937', 'We have school today.', 'no'],
+  ]) {
+    const result = gradePhrase(id, answer)
+    assert.ok(result.score < 100, answer)
+    const changed = [...result.actualParts, ...result.expectedParts].filter((part) => part.word && part.kind !== 'equal')
+    assert.ok(changed.some((part) => part.text === difference))
+    assert.ok(!changed.some((part) => /brush/iu.test(part.text)))
+  }
+  for (const [answer, reference] of [['now here', 'nowhere'], ['a part', 'apart'], ['tooth bushes', 'toothbrushes'], ['send money', 'mail money']]) {
+    assert.ok(scoreTranslation(answer, [reference]).score < 100)
+  }
+})
+
 test('entire reviewed dataset is fingerprinted and has 1–3 distinct whole answers', () => {
   assert.equal(sentences.length, 1085)
   assert.equal(review.reviewedSentenceCount, sentences.length)
@@ -155,7 +198,7 @@ test('entire reviewed dataset is fingerprinted and has 1–3 distinct whole answ
 })
 
 test('alternatives are sparse and the user’s straightforward example stays single', () => {
-  assert.equal(sentences.filter((sentence) => sentence.translations.length > 1).length, 52)
+  assert.equal(sentences.filter((sentence) => sentence.translations.length > 1).length, 60)
   assert.deepEqual(sentences.find((sentence) => sentence.id === '556413').translations, ['I wonder if it will rain tomorrow.'])
   assert.equal(sentences.find((sentence) => sentence.id === '565197').english, 'Two plus two equals four.')
   assert.equal(sentences.find((sentence) => sentence.id === '575954').english, 'I want to be alone.')

@@ -220,7 +220,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 589114,היא בדיוק עמדה לצאת.,She was about to go out.,She was about to go out.,,,keep,Reviewed: retain the single canonical translation.
 589754,ציפורים עפות מעל העצים.,Birds are flying above the trees.,Birds are flying above the trees.,,,keep,Reviewed: retain the single canonical translation.
 590089,לפני זמן רב היה שם גשר.,"A long time ago, there was a bridge there.","A long time ago, there was a bridge there.",,,keep,Reviewed: retain the single canonical translation.
-590937,אין לנו בית ספר היום.,We have no school today.,We have no school today.,,,keep,Reviewed: retain the single canonical translation.
+590937,אין לנו בית ספר היום.,We have no school today.,We have no school today.,We don't have school today.,There's no school for us today.,alternative,אין לנו allows both negative constructions and retains the reference to us.
 590955,אחר-כך הוא הלך הביתה.,"After that, he went home.","After that, he went home.",,,keep,Reviewed: retain the single canonical translation.
 591499,אני חושבת שזה נכון.,I think that it's true.,I think that it's true.,,,keep,Reviewed: retain the single canonical translation.
 591500,עמדנו בכניסה כדי לקבל את פני אורחינו.,We stood at the door to welcome our guests.,We stood at the door to welcome our guests.,,,keep,Reviewed: retain the single canonical translation.
@@ -230,7 +230,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 592506,עצים רבים נפלו.,Many trees fell down.,Many trees fell down.,,,keep,Reviewed: retain the single canonical translation.
 592514,אולי היא תבוא מחר.,Perhaps she will come tomorrow.,Perhaps she will come tomorrow.,,,keep,Reviewed: retain the single canonical translation.
 595027,יום ההולדת שלי חל ב-22 במרץ.,My birthday is on March 22.,My birthday is on March 22.,,,keep,Reviewed: retain the single canonical translation.
-596267,אל תשכח לשלוח את המכתב.,Don't forget to mail the letter.,Don't forget to mail the letter.,,,keep,Reviewed: retain the single canonical translation.
+596267,אל תשכח לשלוח את המכתב.,Don't forget to mail the letter.,Don't forget to mail the letter.,Don't forget to send the letter.,Don't forget to post the letter.,alternative,שלח means send. Mail and post are natural for a letter.
 597516,קראתי במשך שעה.,I had been reading for an hour.,I had been reading for an hour.,,,keep,Reviewed: retain the single canonical translation.
 597987,"לאחר שנשאר לבדו, הוא החל לקרוא ספר.","Left alone, he began to read a book.","Left alone, he began to read a book.",,,keep,Reviewed: retain the single canonical translation.
 601264,אני מקווה לראותך בקרוב.,I hope to see you soon.,I hope to see you soon.,,,keep,Reviewed: retain the single canonical translation.
@@ -429,7 +429,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 996342,יש תפוז על השולחן.,There is an orange on the table.,There is an orange on the table.,,,keep,Reviewed: retain the single canonical translation.
 1015200,הכרטיס הזה תקף לשלושה חודשים.,This ticket is valid for three months.,This ticket is valid for three months.,,,keep,Reviewed: retain the single canonical translation.
 1017983,טום לא מסתכל עכשיו בטלוויזיה.,Tom isn't watching TV now.,Tom isn't watching TV now.,,,keep,Reviewed: retain the single canonical translation.
-1017989,תוכל לומר לי מה השעה?,Can you tell me the time?,Can you tell me the time?,,,keep,Reviewed: retain the single canonical translation.
+1017989,תוכל לומר לי מה השעה?,Can you tell me the time?,Can you tell me the time?,Can you tell me what time it is?,,alternative,Both questions ask for the current time.
 1034542,ספר לנו את הסיפור מההתחלה עד הסוף.,Tell us the story from beginning to end.,Tell us the story from beginning to end.,,,keep,Reviewed: retain the single canonical translation.
 1039052,אביו היה שוטר.,His father was a policeman.,His father was a policeman.,,,keep,Reviewed: retain the single canonical translation.
 1039115,אין שום דבר חשוב יותר מאשר חברות.,There is nothing more important than friendship.,There is nothing more important than friendship.,,,keep,Reviewed: retain the single canonical translation.
@@ -642,7 +642,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 1479344,הפיל הזה אהוב על ילדים קטנים.,This elephant is adored by small children.,This elephant is adored by small children.,,,keep,Reviewed: retain the single canonical translation.
 1479385,יש ספק אם זה יעבוד.,It is doubtful whether this will work.,It is doubtful whether this will work.,,,keep,Reviewed: retain the single canonical translation.
 1484491,כעבור כמה דקות הטלפון צלצל.,A few minutes later the telephone rang.,A few minutes later the telephone rang.,,,keep,Reviewed: retain the single canonical translation.
-1485761,סבתא שלי שלחה את המכתב הבוקר.,My grandmother mailed the letter this morning.,My grandmother mailed the letter this morning.,,,keep,Reviewed: retain the single canonical translation.
+1485761,סבתא שלי שלחה את המכתב הבוקר.,My grandmother mailed the letter this morning.,My grandmother mailed the letter this morning.,My grandmother sent the letter this morning.,My grandmother posted the letter this morning.,alternative,The same use of שלח for sending a letter as in 596267.
 1486096,השינוי מצא חן בעיניו.,He loved the change.,He loved the change.,,,keep,Reviewed: retain the single canonical translation.
 1486639,אני מרגישה את האביב באוויר.,I feel spring in the air.,I feel spring in the air.,,,keep,Reviewed: retain the single canonical translation.
 1486688,כל אחד בכיתה למד את השיר בעל פה.,Everyone in the class learned the poem by heart.,Everyone in the class learned the poem by heart.,Everyone in the class memorized the poem.,,alternative,Memorized expresses the complete learned-by-heart phrase.
@@ -825,7 +825,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 1950538,תודה רבה על עזרתך.,Thank you very much for your help.,Thank you very much for your help.,,,keep,Reviewed: retain the single canonical translation.
 1954005,היא סקרנית לגלות מי שלח את הפרחים.,She's curious to find out who sent the flowers.,She's curious to find out who sent the flowers.,,,keep,Reviewed: retain the single canonical translation.
 1954287,האישה חיבקה את התינוק.,The woman hugged the baby.,The woman hugged the baby.,,,keep,Reviewed: retain the single canonical translation.
-1962659,הטלפון המשיך לצלצל.,The phone kept ringing.,The phone kept ringing.,,,keep,Reviewed: retain the single canonical translation.
+1962659,הטלפון המשיך לצלצל.,The phone kept ringing.,The phone kept ringing.,The phone continued to ring.,The phone continued ringing.,alternative,המשיך לצלצל describes continued ringing. Keep the idiomatic kept ringing as the model.
 1972950,אני צריך לחפש את העט שלי.,I need to search for my pen.,I need to search for my pen.,,,keep,Reviewed: retain the single canonical translation.
 1974436,היא אמרה לו משהו.,She said something to him.,She said something to him.,,,keep,Reviewed: retain the single canonical translation.
 1974447,היא טיילה ברחבי יפן.,She traveled around Japan.,She traveled around Japan.,,,keep,Reviewed: retain the single canonical translation.
@@ -987,7 +987,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 3199737,אולי אהיה רופא ואם כן אעזור לרפא אנשים חולים.,Perhaps I will be a doctor and if yes I will help cure sick people.,"Perhaps I will be a doctor, and if so, I will help cure sick people.",,,corrected,Correct the source's unnatural if yes conditional.
 3199738,המורה שלנו למתמטיקה ציירה מעגל על הלוח.,Our math teacher drew a circle on the blackboard.,Our math teacher drew a circle on the blackboard.,,,keep,Reviewed: retain the single canonical translation.
 3199750,הם יושבים אחד אחרי השני.,They are sitting one after the other.,They are sitting one behind the other.,,,corrected,"Describe the spatial arrangement, not a sequence of taking turns sitting."
-3199757,את יכולה להגיד לי מה השעה?,Can you tell me the time?,Can you tell me the time?,,,keep,Reviewed: retain the single canonical translation.
+3199757,את יכולה להגיד לי מה השעה?,Can you tell me the time?,Can you tell me the time?,Can you tell me what time it is?,,alternative,"Same time question as 1017989, addressed to a woman."
 3199776,"הוא הביט בי ואמר: ""שלום!""","He looked at me and said: ""Hello!""","He looked at me and said: ""Hello!""",,,keep,Reviewed: retain the single canonical translation.
 3199798,הארץ הזאת היא הבית שלי.,This land is my home.,This land is my home.,,,keep,Reviewed: retain the single canonical translation.
 3199815,התחלתי ולכן אסיים.,I started so I'll finish.,I started so I'll finish.,,,keep,Reviewed: retain the single canonical translation.
@@ -1078,8 +1078,8 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 3817856,בני כמה היו הילדים שלך כשעברת לבוסטון?,How old were your kids when you moved to Boston?,How old were your kids when you moved to Boston?,,,keep,Reviewed: retain the single canonical translation.
 3839662,לטום יש סוד.,Tom has a secret.,Tom has a secret.,,,keep,Reviewed: retain the single canonical translation.
 3839663,לטום יש חברה חמודה.,Tom has a cute girlfriend.,Tom has a cute girlfriend.,,,keep,Reviewed: retain the single canonical translation.
-3839664,"סלח לי, אתה יודע מה השעה?","Excuse me, do you know what time it is?","Excuse me, do you know what time it is?",,,keep,Reviewed: retain the single canonical translation.
-3839665,"סלחי לי, את יודעת מה השעה?","Excuse me, do you know what time it is?","Excuse me, do you know what time it is?",,,keep,Reviewed: retain the single canonical translation.
+3839664,"סלח לי, אתה יודע מה השעה?","Excuse me, do you know what time it is?","Excuse me, do you know what time it is?","Excuse me, do you know the time?",,alternative,Both forms ask whether the listener knows the current time.
+3839665,"סלחי לי, את יודעת מה השעה?","Excuse me, do you know what time it is?","Excuse me, do you know what time it is?","Excuse me, do you know the time?",,alternative,"Same time question as 3839664, addressed to a woman."
 3839668,"חם, אז אני רוצה לאכול משהו קר.","It's hot, so I want to eat something cold.","It's hot, so I want to eat something cold.",,,keep,Reviewed: retain the single canonical translation.
 3839677,אני רוצה לשחק איתך טניס ביום כלשהו.,I want to play tennis with you someday.,I want to play tennis with you someday.,,,keep,Reviewed: retain the single canonical translation.
 3851992,תום מאזין לאייפוד שלו.,Tom is listening to his iPod.,Tom is listening to his iPod.,,,keep,Reviewed: retain the single canonical translation.

@@ -46,8 +46,8 @@ service cloud.firestore {
           && data.exact is bool && data.exact == (data.score == 100)
           && data.referenceIndex is int && data.referenceIndex >= 0 && data.referenceIndex <= 2
           && data.assisted is bool
-          && data.translationVersion == 'canonical-v1'
-          && data.gradingVersion in ['ordered-v2', 'ordered-v3', 'ordered-v4']
+          && ((data.translationVersion == 'canonical-v1' && data.gradingVersion in ['ordered-v2', 'ordered-v3', 'ordered-v4'])
+            || (data.translationVersion == 'canonical-v2' && data.gradingVersion == 'ordered-v5'))
           && data.createdAt == request.time;
       }
       allow read: if ownsPractice();
