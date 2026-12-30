@@ -197,8 +197,15 @@ test('entire reviewed dataset is fingerprinted and has 1–3 distinct whole answ
   }
 })
 
+test('the fish comparison gives full credit for including במים', () => {
+  const fish = sentences.find((sentence) => sentence.id === '1580993')
+  assert.equal(fish.english, 'He swims like a fish in the water.')
+  assert.equal(gradePhrase(fish.id, 'He swims like a fish in water.').score, 100)
+  assert.ok(gradePhrase(fish.id, 'He swims like a fish.').score < 100)
+})
+
 test('alternatives are sparse and the user’s straightforward example stays single', () => {
-  assert.equal(sentences.filter((sentence) => sentence.translations.length > 1).length, 60)
+  assert.equal(sentences.filter((sentence) => sentence.translations.length > 1).length, 67)
   assert.deepEqual(sentences.find((sentence) => sentence.id === '556413').translations, ['I wonder if it will rain tomorrow.'])
   assert.equal(sentences.find((sentence) => sentence.id === '565197').english, 'Two plus two equals four.')
   assert.equal(sentences.find((sentence) => sentence.id === '575954').english, 'I want to be alone.')

@@ -15,13 +15,14 @@ before(async () => {
 beforeEach(async () => { await environment.clearFirestore() })
 after(async () => { await environment?.cleanup() })
 
-const valid = () => ({ sentenceId: '596267', answer: "Don't forget to send the letter.", score: 100, exact: true, referenceIndex: 1, assisted: false, translationVersion: 'canonical-v2', gradingVersion: GRADING_VERSION, createdAt: serverTimestamp() })
+const valid = () => ({ sentenceId: '596267', answer: "Don't forget to send the letter.", score: 100, exact: true, referenceIndex: 1, assisted: false, translationVersion: 'canonical-v3', gradingVersion: GRADING_VERSION, createdAt: serverTimestamp() })
 const target = (db, uid = 'alice', id = randomUUID()) => doc(db, 'phrasePractice', uid, 'attempts', id)
 
 test('owner can save, read, list, and delete their results', async () => {
   const db = environment.authenticatedContext('alice').firestore()
   const reference = target(db)
   await assertSucceeds(setDoc(reference, valid()))
+  await assertSucceeds(setDoc(target(db), { ...valid(), translationVersion: 'canonical-v2' }))
   for (const gradingVersion of ['ordered-v2', 'ordered-v3', 'ordered-v4']) {
     await assertSucceeds(setDoc(target(db), { ...valid(), translationVersion: 'canonical-v1', gradingVersion }))
   }

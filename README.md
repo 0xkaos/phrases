@@ -17,7 +17,7 @@ Open the URL Vite prints. The app is served from the site root to support its cu
 
 ## Dataset updates
 
-All 1,085 source pairs have been reviewed. Sixty sentences have one or two alternative translations. The review also records 46 corrections to the primary English translation.
+All 1,085 source pairs have been reviewed. Sixty-seven sentences have one or two alternative translations. The review also records 55 corrections to the primary English translation.
 
 - `hebrew_sentences_with_audio.csv`: original source, including licensed remote audio links; unchanged.
 - `data/translation-review.json`: curated overrides, alternatives, reasons, review version, and original CSV fingerprint.

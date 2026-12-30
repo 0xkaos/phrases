@@ -57,7 +57,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 558195,את צודקת לחלוטין.,You are absolutely correct.,You are absolutely correct.,,,keep,Reviewed: retain the single canonical translation.
 558544,אתה בטוח בכך?,Are you sure?,Are you sure?,,,keep,Reviewed: retain the single canonical translation.
 558604,כל הספרים האלה שלי.,All these books are mine.,All these books are mine.,,,keep,Reviewed: retain the single canonical translation.
-558700,אושר נראה על פניו.,He looked happy.,He looked happy.,,,keep,Reviewed: retain the single canonical translation.
+558700,אושר נראה על פניו.,He looked happy.,Happiness showed on his face.,,,corrected,על פניו explicitly locates the expression of happiness on his face.
 558749,מה קרה?,What is it?,What happened?,,,corrected,"מה קרה asks what happened, not what something is."
 558812,כבר אחרי השעה עשר.,It's already past ten o'clock.,It's already past ten o'clock.,,,keep,Reviewed: retain the single canonical translation.
 559600,הוא יחזור בעוד עשר דקות.,He will be back in ten minutes.,He will be back in ten minutes.,,,keep,Reviewed: retain the single canonical translation.
@@ -240,7 +240,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 602327,אני שמח לראות אותך.,I'm glad to see you.,I'm glad to see you.,,,keep,Reviewed: retain the single canonical translation.
 602330,מה דעתך על הסרט החדש?,What do you think of the new movie?,What do you think of the new movie?,,,keep,Reviewed: retain the single canonical translation.
 602690,"הסרט הזה הוא למבוגרים, לא לילדים.","This movie is for adults, not for children.","This movie is for adults, not for children.",,,keep,Reviewed: retain the single canonical translation.
-603924,המשחק רק התחיל והם כבר זכו בנקודה הראשונה שלהם.,The game had hardly started when they scored the first point.,The game had hardly started when they scored the first point.,,,keep,Reviewed: retain the single canonical translation.
+603924,המשחק רק התחיל והם כבר זכו בנקודה הראשונה שלהם.,The game had hardly started when they scored the first point.,"The game has only just started, and they've already scored their first point.","The game just started, and they already scored their first point.",,corrected+alternative,שלהם makes this their first point. רק and כבר mark how early they scored.
 603961,"מה בא קודם, הביצה או התרנגולת?",What came first? The egg or the hen?,What came first? The egg or the hen?,"Which came first, the chicken or the egg?",,alternative,Established English form of this familiar question.
 604039,האגם עמוק מאוד.,The lake is very deep.,The lake is very deep.,,,keep,Reviewed: retain the single canonical translation.
 604126,אי אפשר לחיות בלי מים.,One can't live without water.,One can't live without water.,,,keep,Reviewed: retain the single canonical translation.
@@ -623,7 +623,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 1464543,אביב זו עונה נעימה.,Spring is a pleasant season.,Spring is a pleasant season.,,,keep,Reviewed: retain the single canonical translation.
 1464920,כבר קראתי את הספר הזה לפני כן.,I have read this book before.,I have read this book before.,,,keep,Reviewed: retain the single canonical translation.
 1465007,אסור לך לדבר כאן.,You should not talk here.,You are not allowed to talk here.,,,corrected,"אסור is a prohibition, not merely advice."
-1465597,הם עברו לגור כאן לאחרונה.,They moved in just the other day.,They moved in just the other day.,,,keep,Reviewed: retain the single canonical translation.
+1465597,הם עברו לגור כאן לאחרונה.,They moved in just the other day.,They moved here recently.,They recently moved here.,,corrected+alternative,"כאן specifies here, and לאחרונה gives a general recent time."
 1465762,אכפת לך אם אדליק את הרדיו?,Do you mind if I turn on the radio?,Do you mind if I turn on the radio?,,,keep,Reviewed: retain the single canonical translation.
 1466266,חברי הוועד כולם גברים.,The members of the committee are all men.,The members of the committee are all men.,,,keep,Reviewed: retain the single canonical translation.
 1468835,אדם הוא חלק מהטבע.,Man is part of nature.,Man is part of nature.,,,keep,Reviewed: retain the single canonical translation.
@@ -677,7 +677,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 1545750,אנשי הכפר הזה חיים בהרמוניה עם הטבע.,The people of this village live in harmony with nature.,The people of this village live in harmony with nature.,,,keep,Reviewed: retain the single canonical translation.
 1548944,יש לי כלב בצבעים שחור ולבן.,I have a black and white dog.,I have a black and white dog.,,,keep,Reviewed: retain the single canonical translation.
 1558116,אני יוצא עכשיו.,I'm taking off now.,I'm taking off now.,I'm leaving now.,,alternative,Direct departure wording alongside taking off.
-1558193,שים את הכובע על הראש.,Put your hat on.,Put your hat on.,,,keep,Reviewed: retain the single canonical translation.
+1558193,שים את הכובע על הראש.,Put your hat on.,Put the hat on your head.,Put your hat on your head.,,corrected+alternative,על הראש gives the destination explicitly.
 1558220,היא נכנסה פנימה.,She went inside.,She went inside.,,,keep,Reviewed: retain the single canonical translation.
 1562276,"וכל המרבה, הרי זה משובח.","The more, the merrier.","The more, the merrier.",,,keep,Reviewed: retain the single canonical translation.
 1562282,שאר הילדים חייכו.,The other boys smiled.,The other children smiled.,,,corrected,ילדים does not necessarily specify boys.
@@ -686,7 +686,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 1576317,רוץ מהר ככל שתוכל.,Run as fast as you can.,Run as fast as you can.,,,keep,Reviewed: retain the single canonical translation.
 1579366,חשבתי שאין אף אחד במטבח.,I thought there was nobody in the kitchen.,I thought there was nobody in the kitchen.,,,keep,Reviewed: retain the single canonical translation.
 1580942,הוא הסתובב לאחור.,He turned around.,He turned around.,,,keep,Reviewed: retain the single canonical translation.
-1580993,הוא שוחה כמו דג במים.,He swims like a fish.,He swims like a fish.,,,keep,Reviewed: retain the single canonical translation.
+1580993,הוא שוחה כמו דג במים.,He swims like a fish.,He swims like a fish in the water.,He swims like a fish in water.,He's swimming like a fish in the water.,corrected+alternative,Keep the comparison and its setting. במים means in the water.
 1582905,קניתי כרטיס הלוך ושוב.,I bought a round-trip ticket.,I bought a round-trip ticket.,I bought a return ticket.,,alternative,Established British and American expressions for a two-way ticket.
 1591421,יש לנו חצי תריסר ביצים.,We have half a dozen eggs.,We have half a dozen eggs.,,,keep,Reviewed: retain the single canonical translation.
 1591715,סבא שלי אהב לקרוא.,My grandfather used to love reading.,My grandfather used to love reading.,,,keep,Reviewed: retain the single canonical translation.
@@ -775,7 +775,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 1820027,היא לא הכניסה אותו.,She wouldn't let him in.,She wouldn't let him in.,,,keep,Reviewed: retain the single canonical translation.
 1821832,נולדתי לפני עשרים שנה.,I was born 20 years ago.,I was born 20 years ago.,,,keep,Reviewed: retain the single canonical translation.
 1823773,אני יכול לשאול למה?,May I ask why?,May I ask why?,,,keep,Reviewed: retain the single canonical translation.
-1825442,אל תשים את הכוס בקצה השולחן.,Don't put the glass near the edge of the table.,Don't put the glass near the edge of the table.,,,keep,Reviewed: retain the single canonical translation.
+1825442,אל תשים את הכוס בקצה השולחן.,Don't put the glass near the edge of the table.,Don't put the glass on the edge of the table.,Don't put the glass at the edge of the table.,,corrected+alternative,בקצה places the glass at the edge itself.
 1827224,האדם צעד על הירח.,Mankind has walked on the Moon.,Mankind has walked on the Moon.,,,keep,Reviewed: retain the single canonical translation.
 1831563,בארנק שלה יש כל מיני דברים.,There are all kind of things in her wallet.,There are all kinds of things in her wallet.,,,corrected,Correct the source English's all kind plural agreement.
 1836595,אתה מסוגל לשמוע אותי?,Can you hear me?,Can you hear me?,,,keep,Reviewed: retain the single canonical translation.
@@ -851,7 +851,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 1996187,זה כולו לבן.,It's all white.,It's all white.,,,keep,Reviewed: retain the single canonical translation.
 2001956,טום מאוד אדיב.,Tom is very kind.,Tom is very kind.,,,keep,Reviewed: retain the single canonical translation.
 2002811,הוא העמיד פנים שהוא נרדם.,He pretended to be asleep.,He pretended to be asleep.,,,keep,Reviewed: retain the single canonical translation.
-2002857,שים את הספרים שלך בצד.,Put your books away.,Put your books away.,,,keep,Reviewed: retain the single canonical translation.
+2002857,שים את הספרים שלך בצד.,Put your books away.,Put your books aside.,Set your books aside.,,corrected+alternative,בצד means aside. Putting books away can imply returning them to storage.
 2002858,היא מרגישה רע היום.,She feels bad today.,She feels bad today.,,,keep,Reviewed: retain the single canonical translation.
 2003997,הוא מנהל הרבה בתי מלון.,He runs a lot of hotels.,He runs a lot of hotels.,,,keep,Reviewed: retain the single canonical translation.
 2004019,פגשתי אותו לפני ימים אחדים.,I met him the other day.,I met him the other day.,,,keep,Reviewed: retain the single canonical translation.
@@ -864,7 +864,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 2035293,יש לי חברה שאביה הוא שחקן מפורסם.,I have a friend whose father is a famous actor.,I have a friend whose father is a famous actor.,,,keep,Reviewed: retain the single canonical translation.
 2037316,זה לא יהיה קל.,That won't be easy.,That won't be easy.,,,keep,Reviewed: retain the single canonical translation.
 2047216,האם שמעת אי פעם מוסיקה יפה כזאת?,Have you ever heard such beautiful music before?,Have you ever heard such beautiful music before?,,,keep,Reviewed: retain the single canonical translation.
-2053584,שמישהו יגיד לי מה קורה פה?,Would someone tell me what's going on?,Would someone tell me what's going on?,,,keep,Reviewed: retain the single canonical translation.
+2053584,שמישהו יגיד לי מה קורה פה?,Would someone tell me what's going on?,Would someone tell me what's going on here?,Can someone tell me what's going on here?,,corrected+alternative,"פה locates the question here, as in sentence 1372276."
 2055089,"מיקה אמרה לעצמה: ""אני ממש בת מזל"".","Mika said to herself, ""I am really lucky.""","Mika said to herself, ""I am really lucky.""",,,keep,Reviewed: retain the single canonical translation.
 2059247,כל החברים שלי אוהבים כדורגל.,All of my friends like soccer.,All of my friends like soccer.,,,keep,Reviewed: retain the single canonical translation.
 2060403,הוא עשיר אבל הוא לא מאושר.,"He's rich, but he's not happy.","He's rich, but he's not happy.",,,keep,Reviewed: retain the single canonical translation.
@@ -961,7 +961,7 @@ sentence_id,hebrew,source_english,canonical_english,alternative_1,alternative_2,
 3192296,המורה שאלה אותי איזה ספר אני אוהבת.,The teacher asked me which book I liked.,The teacher asked me which book I liked.,,,keep,Reviewed: retain the single canonical translation.
 3195381,אני קוראת את פרק ג' בספר.,I'm reading chapter three of the book.,I'm reading chapter three of the book.,,,keep,Reviewed: retain the single canonical translation.
 3195509,הוא ספר עד המספר מאה.,He counted to one hundred.,He counted to one hundred.,,,keep,Reviewed: retain the single canonical translation.
-3195747,מה זה הדבר הזה?,What is that?,What is that?,,,keep,Reviewed: retain the single canonical translation.
+3195747,מה זה הדבר הזה?,What is that?,What is this thing?,,,corrected,הדבר הזה explicitly refers to this thing.
 3195748,שנהיה לראש ולא לזנב.,May we be made the head and not the tail.,May we be the head and not the tail.,,,corrected,Natural English for the traditional blessing without the unsupported made.
 3195789,אני רואה עשרה ילדים.,I can see ten kids.,I can see ten kids.,,,keep,Reviewed: retain the single canonical translation.
 3195937,הם בחרו בי לוועד הכיתה.,They elected me to the student body class.,They elected me to the class committee.,,,corrected,וועד הכיתה is the class committee; student body class is not an English equivalent.
